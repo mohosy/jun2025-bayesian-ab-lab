@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bayesian A/B Lab</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <h1>Bayesian A/B Lab</h1>
+    <p>Simulate product experiments, compare conversion variants, and estimate probability of outperforming.</p>
+  </header>
+
+  <main>
+    <section class="panel controls">
+      <h2>Experiment Setup</h2>
+      <label>Visitors / batch
+        <input id="visitors" type="number" value="800" min="50" step="50" />
+      </label>
+      <label>Baseline conversion (%)
+        <input id="baseRate" type="range" min="1" max="30" value="9" />
+      </label>
+      <label>Variant lift (%)
+        <input id="lift" type="range" min="-20" max="40" value="12" />
+      </label>
+      <label>Noise level
+        <input id="noise" type="range" min="0" max="100" value="28" />
+      </label>
+      <div class="btns">
+        <button id="step">Run 1 Batch</button>
+        <button id="run10">Run 10 Batches</button>
+        <button id="reset">Reset</button>
+      </div>
+      <article class="kpi">
+        <p>A conversions: <strong id="convA">0</strong></p>
+        <p>B conversions: <strong id="convB">0</strong></p>
+        <p>Pr(B > A): <strong id="prob">0%</strong></p>
+      </article>
+    </section>
+
+    <section class="panel chart">
+      <h2>Posterior Samples</h2>
+      <canvas id="posterior" width="760" height="300"></canvas>
+      <h3>Decision Assistant</h3>
+      <p id="decision" class="decision">Run simulation to begin.</p>
+    </section>
+
+    <section class="panel log">
+      <h2>Experiment Log</h2>
+      <ul id="runs"></ul>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
